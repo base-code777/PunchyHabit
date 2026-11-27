@@ -1,0 +1,39 @@
+name: Auto Unzip Project
+
+
+on:
+  push:
+    paths:
+      - 'PunchyHabit.zip'
+
+
+permissions:
+  contents: write
+
+
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+
+      - name: Extract PunchyHabit.zip and remove zip
+        run: |
+          unzip -o PunchyHabit.zip
+          rm PunchyHabit.zip
+          if [ -d "PunchyHabit" ]; then
+            cp -rn PunchyHabit/* PunchyHabit/.[!.]* . 2>/dev/null || true
+            rm -rf PunchyHabit
+          fi
+
+
+      - name: Commit extracted files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@://github.com"
+          git add -A
+          git commit -m "Extract PunchyHabit project files"
+          git push
+
