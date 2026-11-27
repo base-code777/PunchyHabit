@@ -33,7 +33,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@://github.com"
+          rm -rf .github/workflows/build-apk.yml .github/workflows/deploy-pages.yml
           git add -A
+          git commit -m "Extract PunchyHabit project files"
+          git push
           git commit -m "Extract PunchyHabit project files"
           git push
 
