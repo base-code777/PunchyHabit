@@ -2,7 +2,8 @@ name: Auto Unzip Project
 
 
 on:
-  push:
+ workflow_dispatch:
+ push:
     paths:
       - 'PunchyHabit.zip'
 
