@@ -1,0 +1,8 @@
+{
+  "appId": "com.punchyhabit.app",
+  "appName": "Punchy Habit",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}

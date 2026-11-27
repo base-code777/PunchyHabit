@@ -1,0 +1,22 @@
+{
+  "name": "punchy-habit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Punchy Habit - a virtual punch-card habit and reward tracker (offline PWA + Capacitor Android build).",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "serve": "python3 -m http.server 8080 --directory www",
+    "cap:add:android": "cap add android",
+    "cap:sync": "cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "6.2.1",
+    "@capacitor/core": "6.2.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "6.2.1"
+  }
+}
